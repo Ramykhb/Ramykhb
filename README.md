@@ -13,11 +13,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="GitHub stats · Sample data · Commits 645 · PRs 48 · Issues 24 · Stars 12 · Repos 19"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Languages by repository size · Sample data · TypeScript 43% · Python 25% · JavaScript 13% · PHP 9% · C# 6% · HTML 4%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="GitHub stats · Commits 653 · PRs 5 · Issues 0 · Stars 1 · Repos 19"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Languages by repository size · HTML 22% · PHP 17% · C# 16% · TypeScript 15% · JavaScript 8% · Other 22%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contribution streak · Sample data · Contributions 717 (Dec 17, 2025 – Dec 16, 2026) · Current streak 5 days (Dec 11 – Dec 15) · Longest streak 21 days (Aug 2 – Aug 22)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Contribution streak · Contributions 716 (Dec 14, 2025 – Dec 16, 2026) · Current streak 1 day (Dec 16) · Longest streak 29 days (Dec 25, 2025 – Jan 22, 2026)"></picture>
 </p>
 
 <p align="center">
