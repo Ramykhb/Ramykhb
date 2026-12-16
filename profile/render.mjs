@@ -35,20 +35,41 @@ function insidePolygon(x, y, points) {
   return inside;
 }
 
-async function avatarPixels({ file, crop, silhouette }) {
+function removeWhiteMatte(rgb, size) {
+  const rgba = Buffer.alloc(size * size * 4);
+  for (let pixel = 0; pixel < size * size; pixel += 1) {
+    const i = pixel * 3;
+    const j = pixel * 4;
+    const minimum = Math.min(rgb[i], rgb[i + 1], rgb[i + 2]);
+    // Leave colored highlights intact and soften the transition to white.
+    const opacity = Math.max(0, Math.min(1, (210 - minimum) / 40));
+    rgba[j] = rgb[i];
+    rgba[j + 1] = rgb[i + 1];
+    rgba[j + 2] = rgb[i + 2];
+    rgba[j + 3] = Math.round(opacity * 255);
+  }
+  return sharp(rgba, { raw: { width: size, height: size, channels: 4 } });
+}
+
+async function avatarPixels({ file, crop, silhouette, removeWhiteBackground }) {
   const { data, info } = await sharp(await readFile(new URL(file, import.meta.url)))
     .rotate().toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height, channels } = info;
   const size = Math.round(Math.min(width, height) * crop.size);
   const left = Math.round(width * crop.left);
   const top = Math.round(height * crop.top);
-  const pixels = await sharp(data, { raw: { width, height, channels } })
-    .extract({ left, top, width: size, height: size }).resize(40, 40).raw().toBuffer();
+  const cropImage = sharp(data, { raw: { width, height, channels } })
+    .extract({ left, top, width: size, height: size });
+  // Mask before resizing so white source pixels do not brighten the edge squares.
+  const image = removeWhiteBackground ? removeWhiteMatte(await cropImage.raw().toBuffer(), size) : cropImage;
+  const { data: pixels, info: grid } = await image.resize(40, 40).raw().toBuffer({ resolveWithObject: true });
   return Array.from({ length: 1600 }, (_, index) => {
     const x = index % 40;
     const y = Math.floor(index / 40);
     if (!insidePolygon((x + 0.5) / 40, (y + 0.5) / 40, silhouette)) return -1;
-    const [r, g, b] = pixels.subarray(index * channels, index * channels + 3);
+    const offset = index * grid.channels;
+    const [r, g, b, alpha = 255] = pixels.subarray(offset, offset + grid.channels);
+    if (alpha < 160) return -1;
     const lightness = Math.max(0, Math.min(1, (0.2126 * r + 0.7152 * g + 0.0722 * b - 22) / 165));
     return Math.round(Math.sqrt(lightness) * 6);
   });

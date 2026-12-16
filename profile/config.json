@@ -1,13 +1,13 @@
 {
   "username": "Ramykhb",
-  "name": "RK",
+  "name": "RAMY",
   "role": "Full Stack Engineer · Aspiring AI Engineer",
   "location": "Beirut, Lebanon",
   "branch": "main",
   "avatar": {
     "file": "avatar.jpg",
-    "crop": { "left": 0.204, "top": 0.056, "size": 0.585 },
-    "silhouette": [[0.17, 0.27], [0.20, 0.18], [0.27, 0.12], [0.37, 0.08], [0.49, 0.08], [0.62, 0.13], [0.73, 0.24], [0.80, 0.37], [0.80, 0.49], [0.83, 0.52], [0.84, 0.61], [0.81, 0.71], [0.75, 0.72], [0.74, 0.83], [0.79, 0.86], [0.97, 0.93], [1, 1], [0.28, 1], [0.26, 0.89], [0.24, 0.80], [0.23, 0.69], [0.20, 0.59], [0.19, 0.48], [0.19, 0.41], [0.16, 0.35]]
+    "crop": { "left": 0, "top": 0.009, "size": 1 },
+    "removeWhiteBackground": true
   },
   "about": [
     { "date": "2026-12", "message": "feat: build a multi-agent orchestration system" },
