@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="86" viewBox="0 0 1280 86" role="img" aria-labelledby="title">
+<title id="title">Projects</title>
+<style>
+@font-face{font-family:JetBrains;src:url(data:font/woff2;base64,d09GMgABAAAAAARgABAAAAAACHgAAAQFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhwoBmA/U1RBVEwAXBEICoVohGwLGAABNgIkAywEIAWEJgcgDAcb0AbILgZj90KJSUREK5PNDmf1jeqD+nh42O/duffJRKWtLg9Rixat/l/BQ4LQxVPC4xKNuvc/duWf2fAErDFZ8zwrztllAPVX5aVKbZZwJQi30anREouTjy78E6P9DxALu/+ZCsvO/+X0xhRrTfGMo99cthbd+3YgbQsosECjMSYeNjA8ynphoAmmILsHY5FPItALSCmUQq1LCHSbVQHZi6nNsE8JjSDQbV0TtOHVvHuDRBSyAFlc5kX0FhX52F4EcCQYHdeBHEKApItpGiYe3g3gDScRxf+dx6gijI5FQF7/ZyDX8yUs2i2ETolRKFahj3x+AgFu3x8MI9nCqF0KIWMQIJAQdX5DXgTIf0CiwCiSoBc8CPSP/37tpGG4oBiikSyS/IQ764wTjjpcMGMh4MMHQA8YB3qxDWI9Kb0HaciGVbVZF/R1zU+nZQ33F23kZ6RXPU/uE2jp47TuLJjsQdqbltzaevoUibxnNZ0saWd62uMJWktoGdXpj5UtPAG9lWwr97p6WrH4hXPIOG0U3dFXtjQNts7ksTZYdcegvKpHz9ZiXQp0V3mzh6Qq/bikuysTLXRr2oM029ajcSKmdT8OCaFZlh5O61OsU7l7LMT1urPle9x9fBtp1/QnGVpJ8/K3IszgjEglXDzEUIyVbI5Rv1Con6lj0NWF+amsAfGWhNUfAkmA6SDqmm2L9pCPULYpR8k90bZZ1DUdhI4uzEdjDoi2RC6g45jMmxJ+2NTMnmK0cUPTmdiUOV9axXLT6bOswo+IU2+Jg2RL7/YbwomOjKe80N6Jeal4VLwhZgATww7gDCvaRPBwmFzYYIOGk3tHaRvUMehbHwtU6xyWaLQOPDLYslxNC/T0Kmh2KOoUXGumYtWzpd+bOroeVVcuXJLs92TYFEqNz4w3uSMGknS28WZ9U3u0qqLMgu0fzHSrVfqwPQj+E3abJudw4vDJuZOPEo9yqJQjCWhvN+3U1u40eY+BXLcbte4rsA9ON8ULNwxBbpbDd+c1/dnc/52kYhv8eHjlhHD4y/u//nCb6nSRPhFqCYLfFs6LDczOUBNAmFxPXgSnhGpIjDRaE7QPlXxTO/AdAj1e0ekd9TiJQjYMf0whyi584y+tDLPuKFOnb8rCpjVlad2AsjINU9RW1RkFvcaVtU7flAN6df9Hg9JwWkzEoCgFwqCwgGE2uAAfP4ISjiCWNCggKkUjJiqmk1hM2AgrXFJKQExUDbIuZL16e4ZqBKqmFPVwBI/Yq3dGp1b7+MUSMXGTknuxrgzt4XrUMBcQvJ4VxvSSAgzCDfeNiYwG0C8mCXlbxvxBCHEpbN26+QQQ/EYN6TIsJqJ7hka791hoRWKa1wwZCPxPpvl2PQMAAA==) format("woff2");font-weight:700;font-display:block}
+text{font-family:JetBrains,monospace}
+@media (prefers-reduced-motion:no-preference){
+.reveal-3{transform-box:fill-box;transform-origin:center;animation:reveal-3 10.8s ease-in-out infinite}
+@keyframes reveal-3{0%,1.39%{opacity:0}4.44%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+}
+</style>
+<rect x=".75" y=".75" width="1278.5" height="84.5" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+<g class="reveal-3"><g transform="translate(36 26) scale(1.2916666666666667)"><path d="M5 3h14v16H7a2 2 0 0 0 0 4h12M5 3v18m4-14h6m-6 4h4" fill="none" stroke="#9A0B10" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g><text x="85" y="55" fill="#1E0B0C" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0" >Projects</text></g>
+</svg>

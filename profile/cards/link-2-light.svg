@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="81" viewBox="0 0 294 81" role="img" aria-labelledby="title">
+<title id="title">LinkedIn</title>
+<style>
+@font-face{font-family:JetBrains;src:url(data:font/woff2;base64,d09GMgABAAAAAAPUABAAAAAAB+gAAAN6AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVEwAXBEICoQcgzkLGAABNgIkAywEIAWEJgcgDAcbVwbIrgrMs+9BiK3IGIPF3i9jozxqxsP3ef3/2ie5qe7k2f4iR+QYeqj5Fzy7+Pu19hDzxexUfP3kH3jVypAaQxJNiZLp/zL/wqVZmm4B+fkPCzBxTf5vf6BK+/PHNx5laoVVW5QNaOSjBIkC2U0faDp68AnOccPYBS/wYoFWgBDqQsAJ4vRSL8s6Fi1xhaBfDi2gg57EoNN67OQ8YmAUsWmDE4NBWggmDMbJpxUp6F88kkdAjSwkIW6Qp23poFa6MW0DVu6PPQQxDyTqbGP4iysWAHjIckzW2PweWWOM6gcdD375IWlI+gT99AihJqGTTgzSed5xNdSBE87OUx1thU66ZUKKdgCBBFGkg6RtIP0BEjJ00iXQSbdlQBs1SWE5lzIciWlBESnZ7Q+86HkPus/97i3YrwvRQltQgS5AibvxHLoBnQAIIUkthHRiU7QqurbpUZatu7SqosrKaK1MlaqhylvbfOMHEVd8WN30vhHVlqjyMsqRl7+35aZ3I654p7zxLS5/e/+NHwxw0sL7tCoPVTe92rN6772demTrvG4WT1WxvG374JZSpFXTZk+nMhuYTyfdeNj0H6luOuTygztOfWy+y2PBs1U/ueRYCYL/+oajG7mn/Uc1giavy/jaO7vynks+ufCE5deFa11zJM8mfJi4jMeLih4mbYWj+pLjxLKc/mE+sVtJi7mSM28xuKu4kB6oyMuRJReGpkyr8pREci2f+cuqMz8XPnlG3+dnzuT75JKbt17z4c3rT/W87Zpvt35n9ZALfGPZ5HGa/TkyiV+nBGIuxyqKweEVQ57v3/9lCH5bGqIXhbKDOtgDq0Aak3UwHulAmpJ3/8367Nis/2tZ9hN8+s4TwPGfvPXPs/RNO7NfhEICwd+Np20d+Nuv0MGuVWmbhASqiEXvAnwWu4FPBCp3qHlWIdglmYR33ygTeR0HfZWxoZdfNqk5yGamuGFzQ+TYBj1YmMIgG6qglS5soeYg21Yr5W/UziA2YNHyGHZIHgVXFFWGq6pBHMoQg6Y8HKPFjcVgHTNgUUoiyppacCwGRoBDgI8/MYZxDPMNXTslBwPlhh48//KjRqy6c82rVDACPC+BCVWA8gIHfMSniUUoK0Iwem1IDauJv9WeGgSpa1Hg4qrCITVtBRxFLBrXWJZ7xdK+LrZtLREAof3FaNn5LQA=) format("woff2");font-weight:700;font-display:block}
+text{font-family:JetBrains,monospace}
+@media (prefers-reduced-motion:no-preference){
+.flip-2{transform-box:fill-box;transform-origin:center;animation:flip-2 11.2s ease-in-out infinite}
+@keyframes flip-2{0%,0.89%{opacity:0;transform:scaleX(.12)}3.84%,93%{opacity:1;transform:none}98%,100%{opacity:0;transform:scaleX(.12)}}
+.reveal-6{transform-box:fill-box;transform-origin:center;animation:reveal-6 11.2s ease-in-out infinite}
+@keyframes reveal-6{0%,2.68%{opacity:0}5.63%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+}
+</style>
+<rect x=".75" y=".75" width="292.5" height="79.5" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+<g class="flip-2"><rect x="17" y="15" width="50" height="50" rx="3" fill="#F1E2DD" /><g transform="translate(29 27) scale(1.0833333333333333)"><path d="M5 10v11m0-17v1m6 16V10m0 4c0-5 8-5 8 0v7" fill="none" stroke="#9A0B10" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="reveal-6"><text x="82" y="48" fill="#1E0B0C" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0" >LinkedIn</text><g transform="translate(247 29) scale(0.9583333333333334)"><path d="M6 18 18 6M6 6h12v12" fill="none" stroke="#7A5E5A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>
