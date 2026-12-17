@@ -6,10 +6,12 @@ import { contributionLevel, languageShares, randomAt, readActivity, streaks, wee
 
 const config = JSON.parse(await readFile(new URL('config.json', import.meta.url), 'utf8'));
 const activity = await readActivity(config.username);
-const portrait = await avatarPixels(config.avatar);
 const number = new Intl.NumberFormat('en-US');
 const sample = activity.sample ? 'Sample data' : '';
 const cardsDir = new URL('cards/', import.meta.url);
+const portraitResolution = 64;
+const portraitShadeCount = 25;
+const portrait = await avatarPixels(config.avatar);
 
 const pixelFont = {
   A: '0e11111f111111', B: '1e11111e11111e', C: '0f10101010100f',
@@ -41,11 +43,12 @@ function removeWhiteMatte(rgb, size) {
     const i = pixel * 3;
     const j = pixel * 4;
     const minimum = Math.min(rgb[i], rgb[i + 1], rgb[i + 2]);
-    // Leave colored highlights intact and soften the transition to white.
-    const opacity = Math.max(0, Math.min(1, (210 - minimum) / 40));
-    rgba[j] = rgb[i];
-    rgba[j + 1] = rgb[i + 1];
-    rgba[j + 2] = rgb[i + 2];
+    const opacity = Math.max(0, Math.min(1, (224 - minimum) / 40));
+    if (opacity === 0) continue;
+    // Remove white blended into the edge pixels so the portrait works on dark backgrounds.
+    for (let channel = 0; channel < 3; channel += 1) {
+      rgba[j + channel] = Math.max(0, Math.round(255 - (255 - rgb[i + channel]) / opacity));
+    }
     rgba[j + 3] = Math.round(opacity * 255);
   }
   return sharp(rgba, { raw: { width: size, height: size, channels: 4 } });
@@ -62,92 +65,107 @@ async function avatarPixels({ file, crop, silhouette, removeWhiteBackground }) {
     .extract({ left, top, width: size, height: size });
   // Mask before resizing so white source pixels do not brighten the edge squares.
   const image = removeWhiteBackground ? removeWhiteMatte(await cropImage.raw().toBuffer(), size) : cropImage;
-  const { data: pixels, info: grid } = await image.resize(40, 40).raw().toBuffer({ resolveWithObject: true });
-  return Array.from({ length: 1600 }, (_, index) => {
-    const x = index % 40;
-    const y = Math.floor(index / 40);
-    if (!insidePolygon((x + 0.5) / 40, (y + 0.5) / 40, silhouette)) return -1;
-    const offset = index * grid.channels;
-    const [r, g, b, alpha = 255] = pixels.subarray(offset, offset + grid.channels);
-    if (alpha < 160) return -1;
-    const lightness = Math.max(0, Math.min(1, (0.2126 * r + 0.7152 * g + 0.0722 * b - 22) / 165));
-    return Math.round(Math.sqrt(lightness) * 6);
+  const { data: pixels, info: grid } = await image.resize(portraitResolution, portraitResolution)
+    .raw().toBuffer({ resolveWithObject: true });
+  return Array.from({ length: portraitResolution }, (_, y) =>
+    Array.from({ length: portraitResolution }, (_, x) => {
+      if (!insidePolygon((x + 0.5) / grid.width, (y + 0.5) / grid.height, silhouette)) return null;
+      const offset = (y * grid.width + x) * grid.channels;
+      const alpha = grid.channels === 4 ? pixels[offset + 3] : 255;
+      if (!alpha) return null;
+      const [r, g, b] = pixels.subarray(offset, offset + 3);
+      const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const lightness = Math.max(0, Math.min(1, (luminance - 22) / 165));
+      const shade = Math.round(Math.sqrt(lightness) * (portraitShadeCount - 1));
+      return { shade, opacity: alpha / 255 };
+    }));
+}
+
+function portraitPalette(theme, mode) {
+  const [, low, middle, red, high] = theme.squares;
+  const stops = mode === 'dark'
+    ? [low, mix(low, middle, 0.72), mix(middle, red, 0.52), red,
+      mix(red, high, 0.5), mix(high, theme.text, 0.2), mix(high, theme.text, 0.62)]
+    : [mix(high, theme.text, 0.34), high, mix(red, high, 0.5), red,
+      mix(middle, red, 0.52), middle, mix(low, middle, 0.32)];
+  return Array.from({ length: portraitShadeCount }, (_, index) => {
+    const position = index * (stops.length - 1) / (portraitShadeCount - 1);
+    return mix(stops[Math.floor(position)], stops[Math.ceil(position)], position % 1);
   });
 }
 
 function header(theme, mode) {
   const { squares: colors } = theme;
   const card = new Card(1280, 420, theme, `${config.name} (@${config.username}) · ${config.role} · ${config.location}`, 12.4);
-  const shade = mode === 'dark'
-    ? [colors[1], mix(colors[1], colors[2], 0.72), mix(colors[2], colors[3], 0.52), colors[3],
-      mix(colors[3], colors[4], 0.5), mix(colors[4], theme.text, 0.2), mix(colors[4], theme.text, 0.62)]
-    : [mix(colors[1], colors[2], 0.32), colors[2], mix(colors[2], colors[3], 0.52), colors[3],
-      mix(colors[3], colors[4], 0.5), colors[4], mix(colors[4], theme.text, 0.34)];
-
-  card.add('<rect x="31" y="31" width="358" height="358" rx="10" fill="none" stroke="' + theme.border + '"/>');
-  portrait.forEach((tone, index) => {
-    const column = index % 40;
-    const row = Math.floor(index / 40);
-    const x = 38 + column * 8.63;
-    const y = 38 + row * 8.63;
-    card.add(square(x.toFixed(2), y.toFixed(2), 7.28, colors[0]));
-    if (tone !== -1) {
-      const fill = shade[mode === 'dark' ? tone : 6 - tone];
-      card.add(card.appear(square(x.toFixed(2), y.toFixed(2), 7.28, fill), 0.10 + (column + row) * 0.022));
-    }
+  const portraitWidth = 344;
+  const portraitPitch = portraitWidth / portraitResolution;
+  const portraitTile = (portraitPitch - 0.6).toFixed(3);
+  const portraitColors = portraitPalette(theme, mode);
+  card.add(`<defs><pattern id="portrait-grid" x="38" y="38" width="${portraitPitch}" height="${portraitPitch}" patternUnits="userSpaceOnUse">
+  <rect width="${portraitTile}" height="${portraitTile}" rx=".65" fill="${colors[0]}"/>
+</pattern></defs>
+<rect x="31" y="31" width="358" height="358" rx="10" fill="none" stroke="${theme.border}"/>
+<rect x="38" y="38" width="${portraitWidth}" height="${portraitWidth}" fill="url(#portrait-grid)"/>`);
+  portrait.forEach((row, y) => {
+    const rowY = 38 + y * portraitPitch;
+    const tiles = row.map((pixel, x) => {
+      if (!pixel) return '';
+      const opacity = pixel.opacity < 1 ? ` fill-opacity="${pixel.opacity.toFixed(2)}"` : '';
+      return `<rect x="${38 + x * portraitPitch}" y="${rowY}" width="${portraitTile}" height="${portraitTile}" rx=".65" fill="${portraitColors[pixel.shade]}"${opacity}/>`;
+    }).join('');
+    if (tiles) card.add(card.appear(tiles, 0.1 + y * 0.022, 'reveal'));
   });
 
   card.add(`<path d="M421 38V382" stroke="${theme.border}"/>`);
   const gridX = 456;
-  const columns = 27;
-  const pitch = 29;
-  const gridY = 77;
   const name = Array.from(config.name.toUpperCase()).slice(0, 8);
-  const glyphPitch = Math.min(pitch, Math.floor((columns * pitch - pitch) / (name.length * 6)));
-  const glyphSize = glyphPitch - Math.max(2, Math.round(glyphPitch * 0.15));
-  const glyphY = gridY + Math.round(7 * (pitch - glyphPitch) / 2);
+  const nameWidth = name.length * 6 - 1;
+  const columns = Math.max(25, nameWidth + 2);
+  const pitch = Math.floor(788 / columns);
+  const tileSize = pitch - 3;
+  const gridHeight = 7 * pitch;
+  const gridY = 183 - Math.floor(gridHeight / 2);
+  const startColumn = Math.ceil((columns - nameWidth) / 2);
   const nameCells = [];
   name.forEach((character, index) => {
     const glyph = (pixelFont[character] ?? pixelFont['?']).match(/../g);
-    glyph.forEach((row, y) => {
-      for (let x = 0; x < 5; x += 1) {
-        if ((Number.parseInt(row, 16) & (16 >> x)) === 0) continue;
-        nameCells.push({ x: gridX + (1 + index * 6 + x) * glyphPitch, y: glyphY + y * glyphPitch, column: index * 6 + x });
+    glyph.forEach((row, rowIndex) => {
+      for (let bit = 0; bit < 5; bit += 1) {
+        if ((Number.parseInt(row, 16) & (16 >> bit)) === 0) continue;
+        const column = startColumn + index * 6 + bit;
+        nameCells.push(square(gridX + column * pitch, gridY + rowIndex * pitch, tileSize, '#fff'));
       }
     });
   });
 
   for (let x = 0; x < columns; x += 1) {
     for (let y = 0; y < 7; y += 1) {
-      const key = y * columns + x;
-      const rand = randomAt(key * 7169);
-      const backgroundLevel = rand > 0.83 ? 2 : rand > 0.45 ? 1 : 0;
-      const gx = gridX + x * pitch;
-      const gy = gridY + y * pitch;
-      card.add(square(gx, gy, 25, mix(colors[0], colors[backgroundLevel], 0.48)));
-      if (backgroundLevel > 0) {
-        const graphCell = card.appear(square(gx, gy, 25, colors[backgroundLevel]), x * 0.023 + y * 0.015, 'reveal');
-        card.add(`<g class="graph-noise" opacity=".32">${graphCell}</g>`);
-      }
+      const rand = randomAt((y * columns + x) * 7169);
+      const backgroundLevel = rand > 0.83 ? 0.24 : rand > 0.45 ? 0.12 : 0;
+      card.add(square(gridX + x * pitch, gridY + y * pitch, tileSize, mix(colors[0], colors[2], backgroundLevel)));
     }
   }
 
-  card.add('<defs><clipPath id="name-shape">');
-  for (const { x, y } of nameCells) card.add(square(x, y, glyphSize, '#ffffff'));
-  card.add(`</clipPath><linearGradient id="sweep">
+  const nameHighlight = mode === 'dark' ? mix(colors[4], theme.text, 0.42) : mix(colors[4], colors[3], 0.48);
+  const nameShadow = mode === 'dark' ? mix(colors[4], colors[3], 0.32) : mix(colors[4], theme.text, 0.2);
+  card.add(`<defs>
+<clipPath id="name-shape">${nameCells.join('')}</clipPath>
+<linearGradient id="name-tone" x2="0" y2="1">
+  <stop stop-color="${nameHighlight}"/>
+  <stop offset=".58" stop-color="${colors[4]}"/>
+  <stop offset="1" stop-color="${nameShadow}"/>
+</linearGradient>
+<linearGradient id="sweep">
   <stop stop-color="${theme.card}" stop-opacity="0"/>
-  <stop offset=".5" stop-color="${mode === 'light' ? theme.card : theme.text}" stop-opacity=".65"/>
+  <stop offset=".5" stop-color="${mode === 'dark' ? theme.text : theme.card}" stop-opacity="${mode === 'dark' ? '.55' : '.22'}"/>
   <stop offset="1" stop-color="${theme.card}" stop-opacity="0"/>
-  </linearGradient></defs>`);
-  for (const { x, y, column } of nameCells) {
-    const level = column % 5 === 2 ? 3 : 4;
-    card.add(card.appear(square(x, y, glyphSize, colors[level]), 0.86 + column * 0.037));
-  }
-  const sweepDistance = Math.max(0, ...nameCells.map(({ x }) => x - gridX)) + 190;
-  card.add(`<g clip-path="url(#name-shape)"><rect class="name-sweep" x="${gridX - 130}" y="${gridY}" width="122" height="203" fill="url(#sweep)" opacity="0"/></g>`);
+</linearGradient></defs>
+<g clip-path="url(#name-shape)">
+  <rect x="${gridX}" y="${gridY}" width="${columns * pitch}" height="${gridHeight}" fill="url(#name-tone)"/>
+  <rect class="name-sweep" x="${gridX - 130}" y="${gridY}" width="122" height="${gridHeight}" fill="url(#sweep)" opacity="0"/>
+</g>`);
+  const sweepDistance = columns * pitch + 130;
   card.css.push(`
-.graph-noise{animation:noise 12.4s linear infinite}
-@keyframes noise{0%,5%{opacity:.82}23%,100%{opacity:.20}}
 .name-sweep{animation:sweep 12.4s linear infinite}
 @keyframes sweep{0%,18%{opacity:0;transform:translateX(0)}19%{opacity:1}31%{opacity:1;transform:translateX(${sweepDistance}px)}32%,100%{opacity:0;transform:translateX(${sweepDistance}px)}}`);
 
